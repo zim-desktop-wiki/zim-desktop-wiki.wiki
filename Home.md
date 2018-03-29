@@ -7,3 +7,4 @@ For documentation on usage of zim, see: https://github.com/jaap-karssenberg/zim-
 Pages:
 * [Workflow for issues](Issues)
 * [Development planning](Planning)
+* [Release Checklist](ReleaseChecklist)
