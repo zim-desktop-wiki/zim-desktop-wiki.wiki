@@ -1,6 +1,6 @@
 ## Open versus closed issue
 
-An issue is closed as soon as we check-in the fix in the master branch on github. This does not mean that the fix is also in the latest release.
+An issue is closed as soon as we check-in the fix in the "master" branch on github. This does not mean that the fix is also in the latest release. If an issue is fixed in the "develop" branch but not yet merged into the "master" branch, it will be tagged with the "fix available" label.
 
 When a issue is closed it should refer to the code commit that contains the fix. To find out whether a fix is released or not, follow this link and see if the commit is included in any releases. This works because github lists any tags that have the commit in their history on top of the commit page. Since we create a tag for each release it is easy to track whether a fix is included in a release or not.
 
