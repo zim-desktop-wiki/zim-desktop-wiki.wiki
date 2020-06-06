@@ -22,21 +22,13 @@ The first release of a new version is postfixed ".0" typically a ".1" release is
 * Merge "develop" into "master"
 
 
-## Build release packages
-
-* `./setup.py sdist` (updates meta data etc.)
-* `make builddeb` + `make clean`
-* `./tools/build_website.sh`
-
-* Update build recipe for PPA with latest tag
-* Request build for PPA with releases
-
-
 ## Publish the release
 
 * Upload website
 * Upload tar.gz and deb packages
 * Announce on mailing list
+* Update build recipe for PPA with latest tag
+* Request build for PPA with releases
 
 
 ## After the release
