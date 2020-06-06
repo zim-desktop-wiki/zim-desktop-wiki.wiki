@@ -20,6 +20,7 @@ The first release of a new version is postfixed ".0" typically a ".1" release is
 * Checkout branch "develop"
 * Run `./tools/create_release.py` with a new version number
 * Merge "develop" into "master"
+* Make sure to push both "master" and "develop" and tags to github
 
 
 ## Publish the release
@@ -27,8 +28,8 @@ The first release of a new version is postfixed ".0" typically a ".1" release is
 * Upload website
 * Upload tar.gz and deb packages
 * Announce on mailing list
-* Update build recipe for PPA with latest tag
-* Request build for PPA with releases
+* Check PPA distributions are still up-to-date
+* (PPA will build automatically, but can be triggered on request)
 
 
 ## After the release
