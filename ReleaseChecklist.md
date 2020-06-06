@@ -17,8 +17,9 @@ The first release of a new version is postfixed ".0" typically a ".1" release is
 
 ## Create the release
 
+* Checkout branch "develop"
+* Run `./tools/create_release.py` with a new version number
 * Merge "develop" into "master"
-* Run `./tools/create_release.py`
 
 
 ## Build release packages
@@ -42,5 +43,12 @@ The first release of a new version is postfixed ".0" typically a ".1" release is
 
 * Merge translations:
   * Request download from launchpad
-  * Merge it with `tools/import-launchpad-translations.py`
-* Run `./tools/create_release.py` to create point release
+  * Create temporary branch deriving from "master"
+  * Merge translations with `tools/import-launchpad-translations.py`
+  * Run `./tools/create_release.py` to create point release
+  * Merge temporary branch back into "master"
+* Merge hotfix:
+  * Create temporary branch deriving from "master"
+  * Merge fix
+  * Run `./tools/create_release.py` to create point release
+  * Merge temporary branch back into "master"
