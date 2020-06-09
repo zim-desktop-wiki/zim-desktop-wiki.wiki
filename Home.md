@@ -8,3 +8,5 @@ Pages:
 * [Workflow for issues](Issues)
 * [Development planning](Planning)
 * [Release Checklist](ReleaseChecklist)
+* [Why is it not done yet?](WhyIsItNotDoneYet)
+* [Markdown support blueprint](BlueprintMarkdown)
