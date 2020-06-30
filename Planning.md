@@ -63,7 +63,7 @@ and wiki syntax `$$...$$` and widget rendering inline vs block -- changes wiki s
 * [ ] Extend tag syntax to allow project vs context tagging -- changed wiki syntax -- [issue #417](https://github.com/zim-desktop-wiki/zim-desktop-wiki/issues/417)
 
 ### 5. Nice to haves that can be implemented in 1.x.0 releases
-* [ ] Markdown support -- [issue #26](https://github.com/zim-desktop-wiki/zim-desktop-wiki/issues/26) -- **although having this can solve several hard issues as marked above**
+* [ ] Markdown support -- [issue #26](https://github.com/zim-desktop-wiki/zim-desktop-wiki/issues/26) [BlueprintMarkdown](https://github.com/zim-desktop-wiki/zim-desktop-wiki/wiki/BlueprintMarkdown) -- **although having this can solve several hard issues as marked above**
 * [ ] Improve search performance -- [issue #881](https://github.com/zim-desktop-wiki/zim-desktop-wiki/issues/881) [#64](https://github.com/zim-desktop-wiki/zim-desktop-wiki/issues/64)
 * [ ] Allow paste HTML -- [issue #149](https://github.com/zim-desktop-wiki/zim-desktop-wiki/issues/149) [#441](https://github.com/zim-desktop-wiki/zim-desktop-wiki/issues/441)
 * [ ] A "paste as" option -- [issue #51](https://github.com/zim-desktop-wiki/zim-desktop-wiki/issues/51)
