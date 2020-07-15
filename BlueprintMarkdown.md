@@ -2,7 +2,7 @@
 
 ## Plan
 
-1. Add configuration options to switch to different parser & different file extension
+1. Add configuration options to switch to different parser & different file extension - **Done**, see commit [be4d7](https://github.com/zim-desktop-wiki/zim-desktop-wiki/commit/be4d741dc3e0d0777c3e1a7593a1d9a0d469495a)
    * Parser is always sub-module of `zim.formats` - default is "wiki", can be switched for a to-be-developed markdown parser
    * Default file format is ".txt", allow setting other values like ".md"
    * Both should be pre-notebook options in `notebook.zim` - GUI options to be added once fully functional
