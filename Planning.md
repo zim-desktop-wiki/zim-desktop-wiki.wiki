@@ -28,7 +28,7 @@ What kind of changes can be introduced in 1.x.0 releases?
 * [ ] Use Gtk3 window HeaderBar and re-design the menu and toolbar -- impact on plugin interface -- **open new issue**
 * [ ] Use a Gtk3 stack to switch view in mainwindow for e.g. search and tasklist instead of dialog -- impact on plugin interface -- **open new issue**
 * [ ] Improve multi-window navigation and editing with pop-outs vs new window -- impact on plugin interface -- **open new issue**
-* [ ] Change packing of side panes, e.g. smaller widgets on right hand side (like inkscape) -- impact on plugin interface -- **open new issue**
+* [ ] Minimum API change to allow later redesign of sidepane -- see [BlueprintSidepaneWidgets](../BlueprintSidepaneWidgets) -- **open new issue**
 * [ ] Refactor to use GtkApplication instead of zim.ipc module -- could change plugin interface and command line -- [issue #338](https://github.com/zim-desktop-wiki/zim-desktop-wiki/issues/338) [#144](https://github.com/zim-desktop-wiki/zim-desktop-wiki/issues/144) [#175](https://github.com/zim-desktop-wiki/zim-desktop-wiki/issues/175)
 * [ ] Get rid of "zim.fs" module -- removes API -- [issue #107](https://github.com/zim-desktop-wiki/zim-desktop-wiki/issues/107)
 * [ ] Get rid of "zim.parsing" module -- removes API -- **open new issue**
@@ -52,7 +52,7 @@ What kind of changes can be introduced in 1.x.0 releases?
 * [ ] In page object data for e.g. equations -- changes plugins -- [#841](https://github.com/zim-desktop-wiki/zim-desktop-wiki/issues/841)
 * [ ] Wiki syntax for inline objects (not multiline) `{{type: attrib text}}`
 and wiki syntax `$$...$$` and widget rendering inline vs block -- changes wiki syntax -- [#841](https://github.com/zim-desktop-wiki/zim-desktop-wiki/issues/841)
-* [ ] Links to headings with `page#anchor` -- could change wiki syntax -- [issue #978](https://github.com/zim-desktop-wiki/zim-desktop-wiki/issues/978) also see [issue #417](https://github.com/zim-desktop-wiki/zim-desktop-wiki/issues/417)
+* [ ] Links to headings with `page#anchor` -- could change wiki syntax -- [issue #978](https://github.com/zim-desktop-wiki/zim-desktop-wiki/issues/978) also see [issue #417](https://github.com/zim-desktop-wiki/zim-desktop-wiki/issues/417) also see [BlueprintTagsAndAnchors](../BlueprintTagsAndAnchors)
 * [ ] Tables with full functionality -- extend internal API for embedded pageview -- issue #818 see also #431 #503 #591
 * [ ] Blockquote -- changes wiki syntax -- [issue #41](https://github.com/zim-desktop-wiki/zim-desktop-wiki/issues/41) -- alternative is to map indented paragraphs to blockquotes in MarkDown formatting
 * [ ] Escape char to allow escaping wiki syntax -- changes wiki syntax -- **open new issue** -- alternative is not to implement and default to MarkDown formatting instead
@@ -66,6 +66,7 @@ and wiki syntax `$$...$$` and widget rendering inline vs block -- changes wiki s
 * [ ] A "paste as" option -- [issue #51](https://github.com/zim-desktop-wiki/zim-desktop-wiki/issues/51)
 * [ ] Allow to "pin" pages on top of index (like bookmarks)
 * [ ] Better tasklist support for GTD lists
+* [ ] Redesign of sidepane to allow packing multiple small widgets -- see [BlueprintSidepaneWidgets](../BlueprintSidepaneWidgets)
 * [ ] Tasklist search filter language and saved filters (user defined lists)
 * [ ] Tasklist to also show completed tasks + insert completion date option (like todo.txt)
 * [ ] Journal index all dates and show in right hand side pane as "related"
