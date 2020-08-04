@@ -44,3 +44,10 @@
 
 8. Markdown has an escape character to prevent formatting - when serializing from zim ensure to properly escape all unformatted content
 
+9. What format to use for page links? Zim's internal link structure is well aligned with the rest of the application but will not be recognized by other MarkDown parsers. If converting to file links, some hint is needed on whether it was a relative or floating link. If we do it zim specific might prefix with e.g. "zim-page://" but this get's ugly quite quickly.
+
+## Notes
+
+Parsing strategy outlined in https://github.github.com/gfm/ calls for a 2-step parsing of inline sequences, first tokenizing and then grouping start and end tags. Actually 2 times a 2-step pass, once for code, links and inline HTML and once for other inlines.
+
+The same tokenizer could be used when serializing to decide where an escape character is in order.
