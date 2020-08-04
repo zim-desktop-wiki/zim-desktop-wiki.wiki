@@ -1,1 +1,198 @@
-...
+BluePrintTagsAndAnchor
+======================
+
+Describing plan for tags and anchors in a single blueprint because both potentially
+claim the "`#name`" sytax to refer to either a tag or a link
+
+Summary:
+- The syntax `@name` is used for tags and `#name` for anchors; there will be no
+  `#tag` tags
+- Typing `#name` will automatically be turned into a link
+- Typing `##name` will automatically be turned into an anchor which can be
+  linked
+- Multiple categories of tags can be created by typing e.g. `@_name` or `@+name`.
+- Organizing tags happens in the index, `@group:name` syntax for tags will
+  not be supported (you can use `@prefix_name` to avoid duplicate names)
+- Reserve `{{@name}}`, `{{tag: name}}` and `{{#name}}`, `{{id: name}}` for tags
+  and anchors respectively
+
+
+## Tags
+
+Tags essentially allow to construct an "reverse index" by labelling pages
+or parts of a page. The TagIndex provides an index of those labels which
+is orthogonal to the physical organization of the pages. The key benefit
+of an tag index is that the same piece of information can appear in multiple
+places whereas it can only be in one place in the physical index.
+
+
+### Tag hierarchy
+
+Now the TagIndex is just a flat list of all tags. When using many tags or
+tag categories (see below) it makes sense to organize the TagIndex into
+multiple levels by grouping tags.
+
+One request is to support tags like `@group:subgroup:name` and built the
+tag hierarchy this way. However, this means you need to type the full path
+each time you use the tag and re-organizing tags changes all uses of the
+tag.
+
+The proposed design is to control the hierarchy via the TagIndex plugin.
+Allowing to create groups and assign tags to one **or more** groups in this
+hierarchy. This hierarchy should be stored as notebook content, not a
+plugin preference or similar. Just the plugin used to manage this content.
+
+It should also be possible to define a _simple_ regular expression and assign
+all tags that match this expression to a given group. The expression should
+at leat allow to match the first character of the tag and to match upper or
+lower case tags to filter tag categories (see below)
+
+Now with this in place, if you must use the `@group:subgroup:name` syntax,
+you can use `@prefix_name` and setup a group capturing all tags that start with
+`prefix_`. The advantage of "loose coupling" the prefix and the group you can
+organize the tags more flexible than the `@group:name` syntax allows. The
+disadvantage is that it is more work to setup the groups explicitly.
+
+The `@prefix_name` sytnax is also usefull to avoid duplicate tag names.
+
+In addition the TagIndex should have a plugin property to hide groups from
+the index or only show a single group as the toplevel.
+
+The tag list used to filter tasks in the TaskList should support similar
+options as the TagIndex. Preferably with shared code. As a consequence
+the TaskList plugin should also share the interface to organize the tags.
+
+
+
+### Tag categories
+
+The purpose of having both a `@tag` and a `#tag` or `+tag` (as in todo.txt)
+would be to have 2 categories of tags and allow organization "over 2 axes".
+E.g. `@tag` for context and `#tag` for project; or `@tag` for people and `#tag`
+for topics; etc.
+
+One heuristic used in other systems is the first character of the tag being
+upper case or lower case to distinguish categories. My feeling this is to
+subtle and too easily miss typed.
+
+However the proposal is do use the first character to distinguish categories.
+E.g. `@_tag` or `@+tag`. Also support the upper / lower case heuristic for those
+who are used to it.
+
+Notes:
+- Only change in the wiki syntax is to allow some non-word character as first
+  character when parsing tags
+- In addtion support `{{@tag}}` and `{{tag: name}}` for tags, and force tags
+  with non-word first character to used this syntax -- or even all tags --
+  allow to use an "@" more freely without getting a tag
+- Pageview could render `@+tag` as `+tag`
+- Although tempting do not go this way for `@#tag` and rendering `#tag` - will
+  be confused with anchors
+- The notebook index will need to include a column for the tag "type"
+- TaskList and TagIndex will implement the logic to organize the tags by
+  category (see above)
+
+
+## Anchors
+
+Anchors are end points for links within a page. The purpose is to e.g. link
+to a specific heading or image in a page.
+
+
+### Linking anchors
+
+Within a page you can link to anchors with `[[#name]]` and with `[[page#name]]`
+you can link anchors in other pages.
+
+Autoformat  with #name
+
+If anchor is defined multiple times highest level heading has precedence (h1 over h2)
+heading has precedence over other anchors
+then pick first occurrence
+
+**ToDo:** check any rules for content of (X)HTML anchor name / id as well as
+rules for Latex references - ensure that our id's adhere to both rule sets for easy export.
+
+
+### Implicit id's for headings
+
+Heuristic for headings is that an anchor is generated by taking the text of the
+heading and replace spaces with "-". Thus you can link to any heading.
+
+If an explicit anchor is defined in the heading, no implicit anchor is generated.
+
+**ToDo:** check github and pandoc implementations, are there additional heuristics
+for non-word characters etc. ?
+
+
+### Explicit id's for images & objects
+
+Objects like images, diagrams, ... can have an "id" attribute which can be
+linked with anchor syntax. This id should be set explicit either by the user
+or by the plugin managing the object.
+
+Would be nice to also add a caption field to these objects and put the id at
+the start of the caption.
+
+Would be good to start these id's with a category like "figure:name". This could
+also allow the exporter to number figures on export and replace each link to
+the figure with the number - much like what latex is doing. Also it would reduce
+the risk of conflicting with heading anchors.
+
+
+### Explicit id's for line items
+
+Finally it should be possible to put an anchor anywhere in a page. This would
+work like an inline object, similar to a tag. This can be anywhere in a line
+of text or e.g. in a table cell.
+
+These explicit anchors would be inserted in the wiki syntax like `{{#name}}`
+or `{{id: name}}`.
+
+Could be auto-inserted with `##name` (while `#name` inserts a link to the same
+anchor).
+
+Having anchors inside table cells this means that objects can contain
+multiple id's on top of the id referring to the object as a whole. Consider
+API design for this.
+
+Ensure styling of these anchors to clearly distinguish from tags and links.
+
+
+## Abstract objects
+
+__Skip this section for now - just reminder for my own brainstorm__
+
+Having explicit anchors and link properties to that anchor could be a way to
+define "abstract objects". If properties can have a link as their value these
+objects can relate to each other. This then becomes a way to define ontological
+graphs; in fact each property is a triplet of a node, a type, and a value.
+
+These could be used in various ways.
+
+E.g. plugin to insert objects with "info cards" for collection management.
+Say you want to manage a book collection you could have cards for books and
+for authors based on a template with pre-defined properties to fille in (title,
+year, authors, ...). Since each card has an id to refer to and can refer to
+each other, you can build a database out of this information.
+
+E.g. for project management you can have tables with requirements, and
+tables with deliveries as well as other objects like design diagrams, resources
+etc. By cross-linking the id's you can trace dependencies of each "object".
+
+Define these abstract objects using *explicit* anchor ids (not implicit heading anchors).
+If anchor is used multiple times, combine all content into a single abstract object.
+
+Clicking the anchor object itself should bring up a view of all information
+linked to it. Right click or tooltip of a link to an anchor could do the same.
+
+Open questions:
+- How to assign properties to an anchor defined in another page? / How to "import"
+  abstract objects from another page. Could an anchor be defined as `{id: page#name}` ? 
+  And is this useful?
+- Is it helpful to allow linking to unique id's across the notebook without
+  including the page name in the link (e.g. `[[_#name]]`) ? Probably yes, but think
+  through the syntax really well and make sure that relevant objects generate
+  unique id's
+
+
