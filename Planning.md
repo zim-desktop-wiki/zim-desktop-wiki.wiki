@@ -27,11 +27,13 @@ What kind of changes can be introduced in 1.x.0 releases?
 ### 1. Changes that will break stable interface
 * [ ] Use Gtk3 window HeaderBar and re-design the menu and toolbar -- impact on plugin interface -- **open new issue**
 * [ ] Use a Gtk3 stack to switch view in mainwindow for e.g. search and tasklist instead of dialog -- impact on plugin interface -- **open new issue**
+* [ ] Create distinction between `NotebookView` and `PageView` extensions, both allowed to fill the side pane -- **open new issue**
 * [ ] Improve multi-window navigation and editing with pop-outs vs new window -- impact on plugin interface -- **open new issue**
 * [ ] Minimum API change to allow later redesign of sidepane -- see [BlueprintSidepaneWidgets](../BlueprintSidepaneWidgets) -- **open new issue**
 * [ ] Refactor to use GtkApplication instead of zim.ipc module -- could change plugin interface and command line -- [issue #338](https://github.com/zim-desktop-wiki/zim-desktop-wiki/issues/338) [#144](https://github.com/zim-desktop-wiki/zim-desktop-wiki/issues/144) [#175](https://github.com/zim-desktop-wiki/zim-desktop-wiki/issues/175)
 * [ ] Get rid of "zim.fs" module -- removes API -- [issue #107](https://github.com/zim-desktop-wiki/zim-desktop-wiki/issues/107)
-* [ ] Get rid of "zim.parsing" module -- removes API -- **open new issue**
+* [ ] Get rid of "zim.parsing" module, remaining functions go into "zim.utils" -- removes API -- **open new issue**
+* [ ] Refactor "zim.utils" in smaller sub-modules -- could change API -- **open new issue**
 * [ ] Refactor "zim.gui.widgets" in smaller chucks -- could change API -- [issue #227](https://github.com/zim-desktop-wiki/zim-desktop-wiki/issues/227)
 * [ ] Get rid of "etree" and move all "visit" API calls to token iteration -- changes API -- [issue #114](https://github.com/zim-desktop-wiki/zim-desktop-wiki/issues/114)
 * [ ] PageView images become objects as well -- **open new issue**
