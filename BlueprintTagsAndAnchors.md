@@ -193,6 +193,8 @@ Open questions:
 - Is it helpful to allow linking to unique id's across the notebook without
   including the page name in the link (e.g. `[[_#name]]`) ? Probably yes, but think
   through the syntax really well and make sure that relevant objects generate
-  unique id's
+  unique id's.  Most pragmatic would be to treat anchors links like page links. 
+  If the anchor is not found at the current level, looks for the closest match in the namespace.
+
 
 
