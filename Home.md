@@ -9,4 +9,5 @@ Pages:
 * [Development planning](Planning)
 * [Release Checklist](ReleaseChecklist)
 * [Why is it not done yet?](WhyIsItNotDoneYet)
+* [Performance benchmark for large notebooks](Performance-large-notebook)
 * [Markdown support blueprint](BlueprintMarkdown)
