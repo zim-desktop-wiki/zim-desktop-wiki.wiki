@@ -8,40 +8,24 @@ The first release of a new version is postfixed ".0" typically a ".1" release is
 
 
 ## Before creating the release
-
-* Use the "develop" branch for about 2 weeks without merging any substantial changes to avoid stupid mistakes
 * Make sure test suite passes both on linux and on windows environment
-* Merge "master" into "develop" in case there are any pending hotfixes on "master"
 * Update the translation template using `./tools/xgettext.sh`
-
+* Merge develop into master in order to let PPA users test "pre release"
+* Depending on the size of the release use for several weeks without merging any substantial changes to avoid stupid mistakes
 
 ## Create the release
-
-* Checkout branch "develop"
-* Run `./tools/create_release.py` with a new version number
-* Merge "develop" into "master"
+* Merge translation updates from "weblate" (use `--no-ff`)
+* Run `./tools/create_release.py` with a new version number in "master" branch
 * Make sure to push both "master" and "develop" and tags to github
-
+* Switch to VM to build windows installer
 
 ## Publish the release
-
 * Upload website
-* Upload tar.gz and deb packages
-* Announce on mailing list
+* Upload tar.gz, deb package & windows installer
+* Announce on mailing list & discussions forum
 * Check PPA distributions are still up-to-date
 * (PPA will build automatically, but can be triggered on request)
 
-
 ## After the release
-
-* Merge translations:
-  * Request download from launchpad
-  * Create temporary branch deriving from "master"
-  * Merge translations with `tools/import-launchpad-translations.py`
-  * Run `./tools/create_release.py` to create point release
-  * Merge temporary branch back into "master"
-* Merge hotfix:
-  * Create temporary branch deriving from "master"
-  * Merge fix
-  * Run `./tools/create_release.py` to create point release
-  * Merge temporary branch back into "master"
+* Close milestone by closing or moving remaining issues
+* Plan milestone next release
