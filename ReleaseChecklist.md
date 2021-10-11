@@ -29,3 +29,4 @@ The first release of a new version is postfixed ".0" typically a ".1" release is
 ## After the release
 * Close milestone by closing or moving remaining issues
 * Plan milestone next release
+* If release is not based on "develop" branch, merge back changes into "develop"
