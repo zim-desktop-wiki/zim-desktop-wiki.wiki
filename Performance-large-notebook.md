@@ -5,6 +5,7 @@
 - Indexing speed scales with the amount of text that needs to be read and parsed. Parsing a few hundred megabytes can take a few minutes; parsing gigabytes can take an hour or more -- but I consider a gigabyte of text an unrealistic use case - indexing is still fast compared to the time it will take to type that much text ;) 
 - Large text attachments are handled (ignored) correctly by the indexer
 - To improve indexing speed, the speeds of parsing the text probably needs improvement; the indexer itself behaves quite OK
+- Full content search is slow (compared to tools like `grep`) and slows down the more files are found. Searching index keywords (e.g. tags, links, pagenames) will be fast.
 
 ## Test
 
@@ -64,3 +65,4 @@ Tested July 2021, using development branch commit e31471ade81f5ae0032462d38b68d0
 
 - By default the index is in the user cache folder (~/.cache on unix) so using the same notebook from multiple systems may result in indexing the same changes multiple times. You can choose to store the index in the notebook itself (see manual for the "shared" notebook property), however this may cause trouble if you try to access from both systems at the same time.
 
+- Searching could probably be sped up by actually using tools like `grep` to do the searching for us. See ticket [#64](https://github.com/zim-desktop-wiki/zim-desktop-wiki/issues/64)
