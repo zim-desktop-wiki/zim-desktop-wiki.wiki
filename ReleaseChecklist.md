@@ -1,6 +1,6 @@
 ## Release process
 
-Development is done in the "develop" branch. Once all the features / bug fixes are in, we create a new release and merge into the "master" branch.
+Development is done in the "develop" branch. Once all the features / bug fixes are in, we create a new release and merge into the "release" branch.
 
 Version numbers follow the semantic versioning logic - see https://semver.org/
 
@@ -10,14 +10,14 @@ The first release of a new version is postfixed ".0" typically a ".1" release is
 ## Before creating the release
 * Make sure test suite passes both on Linux and on Windows environment
 * Update the translation template using `./tools/xgettext.sh`
-* Merge the "develop" branch into "master" in order to let PPA users test as a "pre release"
+* Merge the "develop" branch into "release" in order to let PPA users test as a "pre release"
 * Depending on the size of the release use for several weeks without merging any substantial changes to avoid stupid mistakes
 
 ## Create the release
 * Merge translation updates from "weblate" (use `--no-ff`)
-* Run `./tools/create_release.py` with a new version number in "master" branch
-* Merge "develop" branch back into "master"
-* Make sure to push both "master" and "develop" and tags to GitHub
+* Run `./tools/create_release.py` with a new version number in "release" branch
+* Merge "develop" branch back into "release"
+* Make sure to push both "release" and "develop" and tags to GitHub
 * Switch to VM to build windows installer
 
 ## Publish the release
