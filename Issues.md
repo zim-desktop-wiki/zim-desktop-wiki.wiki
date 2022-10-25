@@ -1,6 +1,6 @@
 ## Open versus closed issue
 
-An issue is closed as soon as we check-in the fix in the "master" branch on github. This does not mean that the fix is also in the latest release. If an issue is fixed in the "develop" branch but not yet merged into the "master" branch, it will be tagged with the "fix available" label.
+An issue is closed as soon as we check-in the fix in the "develop" branch on github. This does not mean that the fix is also in the latest release.
 
 When a issue is closed it should refer to the code commit that contains the fix. To find out whether a fix is released or not, follow this link and see if the commit is included in any releases. This works because github lists any tags that have the commit in their history on top of the commit page. Since we create a tag for each release it is easy to track whether a fix is included in a release or not.
 
@@ -15,7 +15,8 @@ Issues that are labelled by "invalid" or "won't fix" are closed as well, in this
 2. Please search existing issues (open and closed) to see if the issue already exists in the system
     - having many duplicates in the system clogs up the workflow 
     - however, when in doubt whether it is indeed the same, don't "piggy back" on an existing issue, just open new and refer to existing items you think are relevant
-3. Please describe what is the problem
+3. Please use the issue templates - these guide you on what information is required for a certain type of issue
+4. Please describe what is the problem
     - adding suggestion for the solution is always good, but a solution without a problem description will be rejected
     - for feature requests, describe the "use case" that would benefit from the new feature -- what does it help you doing?
 
@@ -54,5 +55,4 @@ Issues with none of these labels are considered "normal" priority
 Both milestones and projects are a way to track a subset of issues. Typically we use a milestone for releases. Also experimenting with projects, but no clear on the usefulness yet.
 
 ## Processing ##
-- Items without label are considered "new" and should be categorized for proper follow up [list of new issues](https://github.com/jaap-karssenberg/zim-desktop-wiki/issues?q=is%3Aissue%20is%3Aopen%20no%3Alabel)
-- Items with on of the "needs ..." labels and no activity for more than several months are candidates for  closing as "expired" (TODO add link to query here)
+- Items with on of the "needs ..." labels and no activity for more than several months are candidates for closing as "expired". Typically this first get the `Candidate for removal` label.
