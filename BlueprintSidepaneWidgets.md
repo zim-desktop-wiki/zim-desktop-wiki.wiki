@@ -59,22 +59,26 @@ it is not visible. Probably a view switcher is a better choice here.
 Notes:
 - Changes as described above do not change the plugin interface for adding
   tabs, so can be implemented post zim 1.0.0
-- Do change name `add_tab()` method into `add_widget()` (keep "add_tab" with deprecation warning) - **before zim 1.0.0**
 - Keep top and bottom panes, but discourage use as default value
 - Top and bottom are always "tabbed", not flexible packing
-- Add hint for side panes for vertical or horizontal orientation - e.g. for
-  the toolbar in the AttachmentBrowser - **before zim 1.0.0**
+- Try to keep state for hidden widgets as much as possible, hide widget, do not
+  destroy it.
+
+Changes Before zim 1.0.0:
+- Do change name `add_tab()` method into `add_widget()` (keep "add_tab" with deprecation warning)
+- Add an interface on the plugin object to open a preferences & properties dialog
+  (let the plugin generate the widget and pack it into a dialog, use same widget
+  for preferences dialog) add this on context menu of titlebar of the widget
+- ~~Add hint for side panes for vertical or horizontal orientation - e.g. for
+  the toolbar in the AttachmentBrowser~~ - **done**
 - Some plugins update the tab label with info, e.g. "n attachments", add a
   `set_info()` method for this to allow framework to know whether the label
   is just a title or contains info as well
-- Try to keep state for hidden widgets as much as possible, hide widget, do not
-  destroy it.
-- Widgets could use the `visible` property to disable expensive updates of the
+
+Add documentation:
+- Discourage use as top and bottom pane as default value
+- Widgets should use the `visible` property to disable expensive updates of the
   widget and add additional logic to restore state - e.g. scroll to right position.
 - Do not use `uistate` to restore state when showing a hiden widget, this is
   intended only for restoring state on a new instance and may not give the exact
   same view as a live widget
-- Add an interface on the plugin object to open a preferences & properties dialog
-  (let the plugin generate the widget and pack it into a dialog, use same widget
-  for preferences dialog) add this on context menu of titlebar of the widget
-   - **before zim 1.0.0**
