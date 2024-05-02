@@ -65,15 +65,16 @@ Notes:
   destroy it.
 
 Changes Before zim 1.0.0:
-- Do change name `add_tab()` method into `add_widget()` (keep "add_tab" with deprecation warning)
+- ~~Do change name `add_tab()` method into `add_widget()`~~ - **done**
+- ~~Add hint for side panes for vertical or horizontal orientation - e.g. for
+  the toolbar in the AttachmentBrowser~~ - **done**
+- ~~Some plugins update the tab label with info, e.g. "n attachments", add a
+  `set_info()` method for this to allow framework to know whether the label
+  is just a title or contains info as well~~ - **done**
 - Add an interface on the plugin object to open a preferences & properties dialog
   (let the plugin generate the widget and pack it into a dialog, use same widget
   for preferences dialog) add this on context menu of titlebar of the widget
-- ~~Add hint for side panes for vertical or horizontal orientation - e.g. for
-  the toolbar in the AttachmentBrowser~~ - **done**
-- Some plugins update the tab label with info, e.g. "n attachments", add a
-  `set_info()` method for this to allow framework to know whether the label
-  is just a title or contains info as well
+- Extend documentation
 
 Add documentation:
 - Discourage use as top and bottom pane as default value
