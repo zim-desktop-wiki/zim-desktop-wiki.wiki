@@ -71,10 +71,8 @@ Changes Before zim 1.0.0:
 - ~~Some plugins update the tab label with info, e.g. "n attachments", add a
   `set_info()` method for this to allow framework to know whether the label
   is just a title or contains info as well~~ - **done**
-- Add an interface on the plugin object to open a preferences & properties dialog
-  (let the plugin generate the widget and pack it into a dialog, use same widget
-  for preferences dialog) add this on context menu of titlebar of the widget
-- Extend documentation
+- ~~Add an interface on the plugin object to open a preferences & properties dialog and add this on context menu of titlebar of the widget~~ - **done**
+- ~~Extend documentation~~ - **done**
 
 Add documentation:
 - Discourage use as top and bottom pane as default value
