@@ -39,13 +39,13 @@ What kind of changes can be introduced in 1.x.0 releases?
 * [x] Refactor pageview in more maintainable code -- break up in multiple modules & plugins, then reduce deps between these -- including full test coverage
 * [ ] Get rid of "etree" and make ParseTree opaque object based on tokens -- [issue #114](https://github.com/zim-desktop-wiki/zim-desktop-wiki/issues/114)
 * [ ] PageView images become objects as well
-* [x] Remove custom ordered dict class -- [issue #592](https://github.com/zim-desktop-wiki/zim-desktop-wiki/issues/592)
+* [x] Remove custom ordered dict class -- ~~[issue #592](https://github.com/zim-desktop-wiki/zim-desktop-wiki/issues/592)~~
 * [ ] Deprecate `ConfigDict.setdefault()`
 * [ ] Direct write INI files -- [issue #674](https://github.com/zim-desktop-wiki/zim-desktop-wiki/issues/674)
 
 ### 2. Usability issues that must be fixed for 1.0.0
-* [x] Copy-paste images between pages, copy source(s) as well -- [issue #45](https://github.com/zim-desktop-wiki/zim-desktop-wiki/issues/45) also see [#929](https://github.com/zim-desktop-wiki/zim-desktop-wiki/issues/929) and [#930](https://github.com/zim-desktop-wiki/zim-desktop-wiki/issues/930)
-* [x] Handle (large) text files that are not zim pages -- [issue #907](https://github.com/zim-desktop-wiki/zim-desktop-wiki/issues/907) -- alternative is no fix, but default to Markdown wiki format
+* [x] Copy-paste images between pages, copy source(s) as well -- ~~[issue #45](https://github.com/zim-desktop-wiki/zim-desktop-wiki/issues/45) also see [#929](https://github.com/zim-desktop-wiki/zim-desktop-wiki/issues/929) and [#930](https://github.com/zim-desktop-wiki/zim-desktop-wiki/issues/930)~~
+* [x] Handle (large) text files that are not zim pages -- ~~[issue #907](https://github.com/zim-desktop-wiki/zim-desktop-wiki/issues/907)~~ -- alternative is no fix, but default to Markdown wiki format
 * [x] Find within inline objects -- ~~[issue #384](https://github.com/zim-desktop-wiki/zim-desktop-wiki/issues/384)~~
 * [ ] Undo within inline objects -- [#203](https://github.com/zim-desktop-wiki/zim-desktop-wiki/issues/203)
 
@@ -56,7 +56,7 @@ What kind of changes can be introduced in 1.x.0 releases?
 * [ ] Wiki syntax for inline objects (not multiline) `{{type: attrib text}}`
 and wiki syntax `$$...$$` and widget rendering inline vs block -- changes wiki syntax -- [#841](https://github.com/zim-desktop-wiki/zim-desktop-wiki/issues/841)
 * [x] Nested formatting -- changes wiki syntax -- ~~[issue #305](https://github.com/zim-desktop-wiki/zim-desktop-wiki/issues/305)~~
-* [x] Links to headings with `page#anchor` -- could change wiki syntax -- [issue #978](https://github.com/zim-desktop-wiki/zim-desktop-wiki/issues/978) also see [issue #417](https://github.com/zim-desktop-wiki/zim-desktop-wiki/issues/417) also see [BlueprintTagsAndAnchors](../BlueprintTagsAndAnchors)
+* [x] Links to headings with `page#anchor` -- could change wiki syntax -- ~~[issue #978](https://github.com/zim-desktop-wiki/zim-desktop-wiki/issues/978)~~ also see [issue #417](https://github.com/zim-desktop-wiki/zim-desktop-wiki/issues/417) also see [BlueprintTagsAndAnchors](../BlueprintTagsAndAnchors)
 
 ### 5. Maintenance items that can be implemented in 1.x.0 releases
 * [ ] Window class separate from view with panes
