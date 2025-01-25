@@ -35,8 +35,8 @@ What kind of changes can be introduced in 1.x.0 releases?
 * [x] Get rid of "zim.parsing" module, remaining functions go into "zim.utils" -- removes API
 * [x] Refactor "zim.utils" in smaller sub-modules -- could change API
 * [ ] Refactor "zim.gui.widgets" in smaller chucks -- could change API -- [issue #227](https://github.com/zim-desktop-wiki/zim-desktop-wiki/issues/227)
-* [x] Let the page object own the textbuffer to allow multiple views of same page -- [issue #111](https://github.com/zim-desktop-wiki/zim-desktop-wiki/issues/111) [#478](https://github.com/zim-desktop-wiki/zim-desktop-wiki/issues/478) [#153](https://github.com/zim-desktop-wiki/zim-desktop-wiki/issues/153)
-* [x] Refactor pageview in more maintainable code -- break up in multiple modules & plugins, then reduce deps between these -- including full test coverage -- **open new issue**
+* [x] Let the page object own the textbuffer to allow multiple views of same page -- ~~[issue #111](https://github.com/zim-desktop-wiki/zim-desktop-wiki/issues/111) [#478](https://github.com/zim-desktop-wiki/zim-desktop-wiki/issues/478) [#153](https://github.com/zim-desktop-wiki/zim-desktop-wiki/issues/153)~~
+* [x] Refactor pageview in more maintainable code -- break up in multiple modules & plugins, then reduce deps between these -- including full test coverage
 * [ ] Get rid of "etree" and make ParseTree opaque object based on tokens -- [issue #114](https://github.com/zim-desktop-wiki/zim-desktop-wiki/issues/114)
 * [ ] PageView images become objects as well
 * [x] Remove custom ordered dict class -- [issue #592](https://github.com/zim-desktop-wiki/zim-desktop-wiki/issues/592)
@@ -67,7 +67,6 @@ and wiki syntax `$$...$$` and widget rendering inline vs block -- changes wiki s
 ### 6. Nice to haves that can be implemented in 1.x.0 releases
 (https://github.com/zim-desktop-wiki/zim-desktop-wiki/wiki/BlueprintMarkdown) -- **although having this can solve several hard issues as marked above**
 * [ ] Tables with full functionality -- extend internal API for embedded pageview -- issue #818 see also #431 #503 #591
-* [ ] Refactor history to use the index instead of notebook state **open new issue**
 * [ ] Refactor search to allow plugins add keywords, and re-use query parsing for tasklist -- keep in mind allowing backend speed improvements as well -- [issue #64](https://github.com/zim-desktop-wiki/zim-desktop-wiki/issues/64)
 * [ ] Improve search performance -- [issue #881](https://github.com/zim-desktop-wiki/zim-desktop-wiki/issues/881) [#64](https://github.com/zim-desktop-wiki/zim-desktop-wiki/issues/64)
 * [ ] Allow paste HTML -- [issue #149](https://github.com/zim-desktop-wiki/zim-desktop-wiki/issues/149) [#441](https://github.com/zim-desktop-wiki/zim-desktop-wiki/issues/441)
