@@ -30,7 +30,7 @@ What kind of changes can be introduced in 1.x.0 releases?
 * [x] Create distinction between `NotebookView` and `PageView` extensions, both allowed to fill the side pane
 * [x] Improve multi-window navigation and editing with pop-outs vs new window -- impact on plugin interface
 * [x] Minimum API change to allow later redesign of sidepane -- see [BlueprintSidepaneWidgets](../BlueprintSidepaneWidgets)
-* [x] Refactor to use GtkApplication instead of zim.ipc module -- [issue #338](https://github.com/zim-desktop-wiki/zim-desktop-wiki/issues/338) [#144](https://github.com/zim-desktop-wiki/zim-desktop-wiki/issues/144) [#175](https://github.com/zim-desktop-wiki/zim-desktop-wiki/issues/175)
+* [x] Refactor to use GtkApplication instead of zim.ipc module -- ~~[issue #338](https://github.com/zim-desktop-wiki/zim-desktop-wiki/issues/338) [#144](https://github.com/zim-desktop-wiki/zim-desktop-wiki/issues/144) [#175](https://github.com/zim-desktop-wiki/zim-desktop-wiki/issues/175)~~
 * [x] Get rid of "zim.fs" module -- removes API -- ~~[issue #107](https://github.com/zim-desktop-wiki/zim-desktop-wiki/issues/107)~~
 * [x] Get rid of "zim.parsing" module, remaining functions go into "zim.utils" -- removes API
 * [x] Refactor "zim.utils" in smaller sub-modules -- could change API
