@@ -9,14 +9,18 @@ The first release of a new version is postfixed ".0" typically a ".1" release is
 
 ## Staging the release
 * Merge the "develop" branch into "release" or cherry-pick fixes into the release branch
+* Update the translation template using `./tools/xgettext.sh` -- and wait for weblate to pick up this template
 * Merge translation updates from "weblate" (use `--no-ff`)
-* Update the translation template using `./tools/xgettext.sh`
 * Make sure test suite passes both on Linux and on Windows environment
 * Depending on the size of the release use for several weeks without merging any substantial changes to avoid stupid mistakes in order to let PPA users test as a "pre release"
 
 
 ## Create the release
-* Run `./tools/create_release.py` with a new version number in "release" branch
+* Run `./tools/create_release.py` with a new version number in "release" branch -- to finish release run:
+  > `git commit -a -m "Release $NEW"` \
+  > `git tag $NEW` \
+  > `git push` \
+  > `git push --tags`
 * Merge "release" branch back into "develop"
 * Make sure to push both "release" and "develop" and tags to GitHub
 * Switch to VM to build windows installer
