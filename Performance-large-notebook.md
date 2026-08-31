@@ -44,6 +44,9 @@ To modify the logging and include timestamps to the debug output modify `zim.py`
 
 ## Results
 
+ToDo: test with commit 5f08b8b50e729d75af2e1e63b80f1eb7c1b985a7 - 2026-08-31
+
+
 Tested July 2021, using development branch commit e31471ade81f5ae0032462d38b68d0cd9c1ed39d
 
 - OS: linux Ubuntu
